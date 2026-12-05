@@ -1,0 +1,17 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)
+    page = browser.new_page()
+    page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
+    print(page.title())
+    page.locator("//input[@placeholder='Username']").type("Admin")
+    page.wait_for_selector("//input[@placeholder='Password']").fill("admin123")
+    page.screenshot(path="D://Screenshots//img1.png")
+    page.locator("//button[@type='submit']").click()
+    page.wait_for_timeout(2000)
+    page.go_back()
+    page.wait_for_timeout(2000)
+    page.go_forward()
+    page.wait_for_timeout(2000)
+    page.reload()
+    page.wait_for_timeout(5000)

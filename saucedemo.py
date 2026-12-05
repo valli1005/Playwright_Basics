@@ -1,0 +1,16 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)
+    page = browser.new_page()
+    page.goto("https://www.saucedemo.com/")
+    print(page.title())
+    page.locator('//input[@id="user-name"]').type("standard_user")
+    page.locator('//input[@id="password"]').type("secret_sauce")
+    page.locator('//input[@id="login-button"]').click()
+    page.wait_for_timeout(2000)
+    page.locator('//button[@id="add-to-cart-sauce-labs-bolt-t-shirt"]').click()
+    page.wait_for_timeout(2000)
+    page.wait_for_selector('//a[@class="shopping_cart_link"]').click()
+    page.wait_for_timeout(5000)
+    page.locator('//button[@id="continue-shopping"]').click()
+    page.wait_for_timeout(5000)
